@@ -85,7 +85,7 @@ Finally, the per-machine setup that stays out of Nix:
 - Join Wi-Fi (`nmcli device wifi connect "<SSID>" --ask`, or the COSMIC network applet); NetworkManager remembers it
 - Enroll a fingerprint, if the host enables `services.fprintd`: `fprintd-enroll`
 - Clone the [private secrets repo](#secrets)
-- Log in to Bitwarden and turn on Settings > **Enable SSH agent**; git signs commits with the first key it holds.
+- Log in to Bitwarden (home-manager already turns on its SSH agent); git signs commits with the first key it holds.
 
 ### Standalone (non-NixOS, e.g. Pop!_OS)
 1. Clone the repo. You can use `nix-shell -p git` to launch a shell with `git` installed

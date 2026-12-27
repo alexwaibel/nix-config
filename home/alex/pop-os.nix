@@ -3,6 +3,7 @@
   imports = [
     ./global
     ./features/copilot
+    ./features/desktop/bitwarden.nix
     ./features/dev
     ./features/hardware
   ];
