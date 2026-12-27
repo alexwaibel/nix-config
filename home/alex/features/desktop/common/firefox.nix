@@ -4,6 +4,20 @@
     # Keep existing profiles where they are
     configPath = ".mozilla/firefox";
     enable = true;
+    # Installed from addons.mozilla.org, which keeps them updated
+    policies.ExtensionSettings =
+      lib.mapAttrs
+        (_: slug: {
+          installation_mode = "normal_installed";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
+          default_area = "navbar";
+        })
+        {
+          "{446900e4-71c2-419f-a6a7-df9c091e268b}" = "bitwarden-password-manager";
+          "uBlock0@raymondhill.net" = "ublock-origin";
+          "addon@darkreader.org" = "darkreader";
+          "@testpilot-containers" = "multi-account-containers";
+        };
     profiles.alex = {
       search = {
         force = true;

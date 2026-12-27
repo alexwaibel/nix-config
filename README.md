@@ -81,6 +81,12 @@ sudo systemd-cryptenroll --tpm2-device=auto --tpm2-with-pin=yes --tpm2-pcrs=7 /d
 ```
 Then clone the repo to `~/.config/nix-config` and follow the NixOS steps above for later changes.
 
+Finally, the per-machine setup that stays out of Nix:
+- Join Wi-Fi (`nmcli device wifi connect "<SSID>" --ask`, or the COSMIC network applet); NetworkManager remembers it
+- Enroll a fingerprint, if the host enables `services.fprintd`: `fprintd-enroll`
+- Clone the [private secrets repo](#secrets)
+- Log in to Bitwarden and turn on Settings > **Enable SSH agent**; git signs commits with the first key it holds.
+
 ### Standalone (non-NixOS, e.g. Pop!_OS)
 1. Clone the repo. You can use `nix-shell -p git` to launch a shell with `git` installed
 2. `nix --extra-experimental-features 'nix-command flakes' develop`
