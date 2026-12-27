@@ -4,6 +4,7 @@
     ./global
     ./features/copilot
     ./features/desktop/apps.nix
+    ./features/desktop/bitwarden.nix
     ./features/desktop/common
     ./features/dev
     ./features/hardware

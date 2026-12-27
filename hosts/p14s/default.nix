@@ -30,6 +30,13 @@
   services.fwupd.enable = true;
   # Goodix 27c6:6594 reader; enroll with `fprintd-enroll`
   services.fprintd.enable = true;
+  # Bitwarden is the SSH agent (home/alex/features/desktop/bitwarden.nix); COSMIC's keyring would set its own
+  services.gnome.gcr-ssh-agent.enable = false;
+  # Power the NVIDIA GPU off when nothing is using it (Turing+ with PRIME offload)
+  hardware.nvidia.powerManagement = {
+    enable = true;
+    finegrained = true;
+  };
   # Run downloaded binaries (mise tools, self-updating Copilot CLI)
   programs.nix-ld.enable = true;
 
