@@ -21,6 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Reject tracked SOPS payloads
+        run: |
+          if git ls-files -- '*.sops.yaml' '*.sops.yml' | grep . ||
+             git grep -IlF 'ENC[AES256_GCM,' -- . ':!.github/workflows/check.yaml'; then
+            echo 'Keep encrypted secrets in the private checkout.'
+            exit 1
+          fi
+
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 

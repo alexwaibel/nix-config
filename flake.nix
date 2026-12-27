@@ -4,6 +4,8 @@
   inputs = {
     # NixOS official package source, using the nixos-26.05 branch here
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    # Remove when the main package set includes Logseq OG.
+    nixpkgs-logseq.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";

@@ -29,6 +29,8 @@ My personal nix config using [flakes](https://nixos.wiki/wiki/Flakes) and [home-
 Install Nix, either standalone or with NixOS.
 
 ## Install config
+For `p14s` and `alex@pop-os`, see [Secrets](#secrets) before activating Home Manager.
+
 ### NixOS
 1. `cd ~/.config`
 2. Clone the repo. You can use `nix-shell -p git` to launch a shell with `git` installed
@@ -111,31 +113,22 @@ To update an individual input, such as home-manager:
 2. `sudo nixos-rebuild switch`
 
 ## Secrets
-Secrets live in `*.sops.yaml` files next to the module that uses them (e.g. `home/alex/features/copilot/secrets.sops.yaml`), encrypted with [sops](https://github.com/getsops/sops) and decrypted at activation by [sops-nix](https://github.com/Mic92/sops-nix) (`home/alex/features/secrets`).
-Recipients in `.sops.yaml` are YubiKey-held age identities ([age-plugin-yubikey](https://github.com/str4d/age-plugin-yubikey)), so no private key ever exists on disk:
 
-- The YubiKey that lives in a machine gets a touch-only (`--pin-policy never`) identity so sops-nix can decrypt at login; touch the key when it blinks.
-- Spare YubiKeys get PIN + touch identities; they're for editing and recovery.
-- `~/.config/sops/age/keys.txt` is managed per profile and only holds identity stubs (they point at a YubiKey slot, they can't decrypt).
+On `p14s` and `alex@pop-os`, clone the private repository as your login user:
 
-Edit a secret (touch the YubiKey; unset `SOPS_CONFIG`/`SOPS_AGE_KEY_FILE` if another repo's mise env sets them):
 ```bash
-sops home/alex/features/copilot/secrets.sops.yaml
+gh repo clone alexwaibel/nix-secrets ~/.local/share/nix-secrets
 ```
 
-Add a YubiKey or machine:
+[sops-nix](https://github.com/Mic92/sops-nix) decrypts secrets at login and
+Home Manager activation. Insert the enrolled YubiKey and touch it when it blinks.
+The private checkout isn't needed to build the flake or run `nixos-anywhere`.
+
+After a fresh install or a secret update, reload secrets and restart affected apps:
 ```bash
-age-plugin-yubikey --generate --pin-policy once --touch-policy cached --name nix-config  # `never` for a key that stays in a machine
-age-plugin-yubikey --identity --slot <n>   # stub for that profile's keys.txt
-# add the recipient to .sops.yaml, then re-encrypt (needs an existing key):
-git ls-files '*.sops.yaml' | xargs -n1 sops updatekeys -y
+git -C ~/.local/share/nix-secrets pull --ff-only
+systemctl --user restart sops-nix
 ```
-To use a spare YubiKey (no stored stub needed; it's read from the key):
-```bash
-age-plugin-yubikey --identity --slot 1 > /tmp/spare.txt
-SOPS_AGE_KEY_FILE=/tmp/spare.txt sops home/alex/features/copilot/secrets.sops.yaml; rm /tmp/spare.txt
-```
-YubiKey FIPS models can't be used: age-plugin-yubikey needs a TDES management key, which FIPS approved mode forbids ([#92](https://github.com/str4d/age-plugin-yubikey/issues/92)).
 
 ## Debugging
 If you encounter an error when applying changes you can get more detailed error messages with:

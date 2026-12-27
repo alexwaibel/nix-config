@@ -3,3 +3,7 @@ result-*
 
 # Plaintext copies made by the VS Code SOPS extension
 .decrypted~*
+
+# Keep new SOPS payloads in the separate private checkout.
+*.sops.yaml
+*.sops.yml

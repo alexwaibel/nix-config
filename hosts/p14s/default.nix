@@ -7,8 +7,11 @@
     ./disk-config.nix
     ../common/global
     ../common/optional/cosmic.nix
+    ../common/optional/docker.nix
+    ../common/optional/kdeconnect.nix
     ../common/optional/pipewire.nix
     ../common/optional/secure-boot.nix
+    ../common/optional/steam.nix
     ../common/optional/yubikey.nix
     ../common/users/alex
   ];
@@ -25,6 +28,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
   hardware.bluetooth.enable = true;
   services.fwupd.enable = true;
+  # Goodix 27c6:6594 reader; enroll with `fprintd-enroll`
+  services.fprintd.enable = true;
   # Run downloaded binaries (mise tools, self-updating Copilot CLI)
   programs.nix-ld.enable = true;
 

@@ -14,8 +14,14 @@
     age-plugin-yubikey
   ];
 
-  sops.age = {
-    keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
-    plugins = [ pkgs.age-plugin-yubikey ];
+  _module.args.secretsDir = "${config.xdg.dataHome}/nix-secrets";
+
+  sops = {
+    # The private checkout is available at activation, not at build time.
+    validateSopsFiles = false;
+    age = {
+      keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+      plugins = [ pkgs.age-plugin-yubikey ];
+    };
   };
 }

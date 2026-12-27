@@ -3,9 +3,11 @@
   imports = [
     ./global
     ./features/copilot
+    ./features/desktop/apps.nix
     ./features/desktop/common
     ./features/dev
     ./features/hardware
+    ./features/syncthing.nix
   ];
 
   # Same YubiKey 5C Nano as pop-os.nix; it moves to whichever laptop is in use.

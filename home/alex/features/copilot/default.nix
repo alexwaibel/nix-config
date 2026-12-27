@@ -3,10 +3,12 @@
   config,
   lib,
   pkgs,
+  secretsDir,
   ...
 }:
 let
   inherit (config.sops) placeholder;
+  sopsFile = "${secretsDir}/copilot.sops.yaml";
 
   # Deep-merged into ~/.copilot/settings.json at activation; Copilot owns (and writes) everything else.
   managedSettings = {
@@ -20,6 +22,7 @@ let
       # Keep sandboxed commands away from rendered secrets (Copilot itself reads its config outside the sandbox)
       "~/.copilot/mcp-config.json"
       "~/.config/sops-nix"
+      secretsDir
       "\${XDG_RUNTIME_DIR}/secrets.d"
       "\${XDG_RUNTIME_DIR}/home-ops"
     ];
@@ -34,11 +37,10 @@ in
   };
 
   sops = {
-    defaultSopsFile = ./secrets.sops.yaml;
     secrets = {
-      home_assistant_url = { };
+      home_assistant_url = { inherit sopsFile; };
       # Long-lived access token: OAuth refresh failures count as failed logins and can get the IP banned
-      home_assistant_token = { };
+      home_assistant_token = { inherit sopsFile; };
     };
     # Rendered outside the Nix store at activation. `copilot mcp add` can't edit it; declare servers here.
     templates."copilot-mcp-config.json" = {

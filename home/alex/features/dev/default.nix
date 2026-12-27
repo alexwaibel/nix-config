@@ -27,6 +27,7 @@
 
   home.packages = with pkgs; [
     fd
+    gh
     moreutils # sponge, ts, vipe, ...
     nixfmt
     opencode
